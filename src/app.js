@@ -21,7 +21,7 @@ import { notFound, errorHandler } from "./middlewares/error.js";
 const app = express();
 
 // Production e proxy (Render, Nginx etc.) er pichone thakle uncomment korun
-// app.set("trust proxy", 1);
+app.set("trust proxy", 1);
 
 app.use(helmet());
 app.use(
