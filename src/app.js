@@ -42,7 +42,7 @@ const authLimiter = rateLimit({
   limit: 30,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { success: false, message: "Onek beshi try korechen, kichukkhon pore abar chesta korun" },
+  message: { success: false, message: "Too many attempts, please try again later" },
 });
 
 // Guest checkout and order tracking are public, so slow down abuse (fake orders, phone guessing)
