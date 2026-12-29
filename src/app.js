@@ -36,10 +36,13 @@ if (process.env.NODE_ENV !== "production") app.use(morgan("dev"));
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 
-// Login/register e brute force rukhte
+// Stops password guessing on login/register only.
+// Only failed attempts count, and /auth/me, /auth/refresh and logout are not limited:
+// the site calls them on every page load, so limiting them locked people out of login.
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 30,
+  limit: 20,
+  skipSuccessfulRequests: true,
   standardHeaders: true,
   legacyHeaders: false,
   message: { success: false, message: "Too many attempts, please try again later" },
@@ -54,7 +57,9 @@ const guestOrderLimiter = rateLimit({
   message: { success: false, message: "Too many attempts, please try again later" },
 });
 
-app.use("/api/auth", authLimiter, authRoutes);
+app.use("/api/auth/login", authLimiter);
+app.use("/api/auth/register", authLimiter);
+app.use("/api/auth", authRoutes);
 app.use("/api/orders/checkout", guestOrderLimiter);
 app.use("/api/orders/track", guestOrderLimiter);
 app.use("/api/products", productRoutes);
